@@ -1,13 +1,16 @@
 <script lang="ts">
 	import { getChartContext } from './Chart.svelte';
 	import { get_ticks } from '../utils/ticks';
+	import type { Snippet } from 'svelte';
 
 	let {
+		slot,
 		count = undefined,
 		ticks = undefined,
 		horizontal = false,
 		vertical = false
 	}: {
+		slot: Snippet<[{ value: number; first: boolean; last: boolean; position: number }]>;
 		count: number | undefined;
 		ticks: number[] | undefined;
 		horizontal: boolean;
@@ -41,12 +44,12 @@
 <div class="pancake-grid">
 	{#each _ticks as tick, i}
 		<div class="pancake-grid-item" style={style(tick)}>
-			<slot
-				value={tick}
-				first={i === 0}
-				last={i === _ticks.length - 1}
-				position={orientation === HORIZONTAL ? $y_scale(tick) : $x_scale(tick)}
-			/>
+			{@render slot({
+				value: tick,
+				first: i === 0,
+				last: i === _ticks.length - 1,
+				position: orientation === HORIZONTAL ? $y_scale(tick) : $x_scale(tick)
+			})}
 		</div>
 	{/each}
 </div>

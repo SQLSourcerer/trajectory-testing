@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { getContext } from 'svelte';
+	import { getContext, type Snippet } from 'svelte';
 	import type { Writable, Readable } from 'svelte/store';
 	import linearScale from '../utils/linearScale';
 
@@ -30,7 +30,21 @@
 	import { setContext, onDestroy } from 'svelte';
 	import { writable, derived } from 'svelte/store';
 
-	let { x1 = 0, y1 = 0, x2 = 1, y2 = 1, clip = false } = $props();
+	let {
+		x1 = 0,
+		y1 = 0,
+		x2 = 1,
+		y2 = 1,
+		clip = false,
+		children
+	}: {
+		x1: number;
+		y1: number;
+		x2: number;
+		y2: number;
+		clip: boolean;
+		children: Snippet;
+	} = $props();
 
 	let chart = $state<HTMLDivElement>();
 
@@ -94,12 +108,12 @@
 	bind:this={chart}
 	bind:clientWidth={$width}
 	bind:clientHeight={$height}
-	on:mousemove={handle_mousemove}
-	on:mouseleave={handle_mouseleave}
+	onmousemove={handle_mousemove}
+	onmouseleave={handle_mouseleave}
 	role="figure"
 	class:clip
 >
-	<slot />
+	{@render children?.()}
 </div>
 
 <style>

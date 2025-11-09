@@ -1,26 +1,27 @@
 <script lang="ts" generics="T">
-	import { createEventDispatcher } from 'svelte';
 	import { getChartContext } from './Chart.svelte';
 	import Quadtree from '../utils/Quadtree.js';
 	import { type Accessor } from '../utils/accessors';
+	import type { Snippet } from 'svelte';
 
 	let {
 		data,
 		x,
 		y,
 		radius = Infinity,
-		closest // exposing the prop lets consumers use let: or bind:
+		slot
 	}: {
 		data: T[];
 		x: Accessor<T>;
 		y: Accessor<T>;
 		radius: number;
-		closest: T | null | undefined;
+		slot: Snippet<[{ closest: T | null | undefined }]>;
 	} = $props();
+
+	let closest = $state<T | null | undefined>();
 
 	const { pointer, x_scale, y_scale, x_scale_inverse, y_scale_inverse, width, height } =
 		getChartContext();
-	const dispatch = createEventDispatcher();
 
 	const quadtree = $derived(new Quadtree(data));
 	$effect(() => quadtree.update(x, y, $x_scale, $y_scale));
@@ -43,4 +44,4 @@
 	});
 </script>
 
-<slot {closest} />
+{@render slot({ closest })}

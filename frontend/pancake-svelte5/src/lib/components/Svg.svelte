@@ -1,9 +1,11 @@
 <script lang="ts">
-	let { clip = false } = $props();
+	import type { Snippet } from 'svelte';
+
+	let { clip = false, children }: { clip: boolean; children: Snippet } = $props();
 </script>
 
 <svg viewBox="0 0 100 100" preserveAspectRatio="none" class:clip>
-	<slot />
+	{@render children?.()}
 </svg>
 
 <style>

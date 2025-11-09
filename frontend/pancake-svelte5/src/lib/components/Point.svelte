@@ -1,13 +1,14 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { getChartContext } from './Chart.svelte';
 
 	const { x_scale, y_scale } = getChartContext();
 
-	let { x, y }: { x: number; y: number } = $props();
+	let { x, y, children }: { x: number; y: number; children: Snippet } = $props();
 </script>
 
 <div class="pancake-point" style="left: {$x_scale(x)}%; top: {$y_scale(y)}%">
-	<slot />
+	{@render children?.()}
 </div>
 
 <style>

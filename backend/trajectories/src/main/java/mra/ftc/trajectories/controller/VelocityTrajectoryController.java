@@ -4,6 +4,7 @@ import mra.ftc.trajectories.model.SCurveVelocity;
 import mra.ftc.trajectories.model.VelocityTrajectory;
 import mra.ftc.trajectories.model.VelocityTrajectoryPoint;
 import mra.ftc.trajectories.model.VelocityTrajectoryStats;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.stream.IntStream;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 public class VelocityTrajectoryController {
 
